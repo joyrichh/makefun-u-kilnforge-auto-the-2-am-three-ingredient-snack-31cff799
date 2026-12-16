@@ -30,9 +30,13 @@ def serve() -> str:
     """Return the recipe with its trailing newline, gate-checked."""
     plated = RECIPE + "\n"
     assert 1 <= len(plated) <= LIMIT, f"recipe is {len(plated)} chars, gate is {LIMIT}"
-    # Exactly three ingredients are named on the "You need:" line.
+    # Exactly three ingredients are named on the "You need:" line, and each
+    # one must actually be used in the method below it.
     need_line = RECIPE.splitlines()[1]
     assert need_line.count(",") == 2, "ingredient list must hold exactly three items"
+    for ingredient in ("tortilla", "mozzarella", "chilli crisp"):
+        assert ingredient in need_line, f"{ingredient} missing from ingredient list"
+        assert RECIPE.lower().count(ingredient) >= 2, f"{ingredient} never used"
     return plated
 
 
